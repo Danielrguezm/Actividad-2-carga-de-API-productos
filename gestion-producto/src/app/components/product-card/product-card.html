@@ -1,0 +1,24 @@
+<div class="card h-100">
+  <div class="card-body">
+    <h5 class="card-title">{{ product.name }}</h5>
+
+    <p class="card-text">
+      Categoría: {{ product.category }}
+    </p>
+
+    <p class="card-text">
+      Precio: {{ product.price }} €
+    </p>
+
+    <p class="card-text">
+      Estado:
+      <span class="badge bg-success" *ngIf="product.active">Activo</span>
+      <span class="badge bg-secondary" *ngIf="!product.active">Inactivo</span>
+    </p>
+
+    <button class="btn btn-danger btn-sm" (click)="deleteProduct()">
+      Eliminar
+    </button>
+  </div>
+</div>
+

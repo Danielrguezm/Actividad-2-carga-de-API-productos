@@ -1,0 +1,60 @@
+<div class="card mb-4">
+  <div class="card-body">
+    <h2 class="mb-3">Filtrar productos</h2>
+
+    <form (ngSubmit)="applyFilters()">
+
+      <div class="row mb-3">
+        <div class="col-md-3">
+          <input
+            class="form-control"
+            placeholder="Nombre"
+            [(ngModel)]="filters.name"
+            name="name"
+          >
+        </div>
+
+        <div class="col-md-3">
+          <input
+            class="form-control"
+            placeholder="Categoría"
+            [(ngModel)]="filters.category"
+            name="category"
+          >
+        </div>
+
+        <div class="col-md-3">
+          <input
+            type="number"
+            class="form-control"
+            placeholder="Precio máx"
+            [(ngModel)]="filters.price"
+            name="price"
+          >
+        </div>
+
+        <div class="col-md-3">
+          <select
+            class="form-select"
+            [(ngModel)]="filters.active"
+            name="active"
+          >
+            <option value="">Todos</option>
+            <option [ngValue]="true">Activo</option>
+            <option [ngValue]="false">Inactivo</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- BOTONES -->
+      <button type="submit" class="btn btn-primary me-2">
+        Filtrar
+      </button>
+
+      <button type="button" class="btn btn-secondary" (click)="reset()">
+        Reset
+      </button>
+
+    </form>
+  </div>
+</div>
